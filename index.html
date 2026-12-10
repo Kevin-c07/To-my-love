@@ -51,6 +51,64 @@ box-shadow:inset 0 0 14px rgba(255,255,255,.5),0 4px 14px rgba(232,69,107,.35);a
 @keyframes pop{to{transform:scale(1.7);opacity:0}}
 .say{position:absolute;z-index:4;pointer-events:none;color:var(--pink);font-size:20px;font-weight:600;white-space:nowrap;text-shadow:0 1px 6px var(--bg);animation:say 1.6s ease-out forwards}
 @keyframes say{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-70px)}}
+
+.tile{display:block;width:100%;margin:12px 0 0;padding:14px 16px;border-radius:18px}
+.tile small{display:block;font-size:13px;opacity:.85;margin-top:4px}
+.env{position:relative;width:240px;height:160px;margin:26px auto 12px;cursor:pointer;perspective:700px;-webkit-tap-highlight-color:transparent}
+.env>div{position:absolute}
+.eback{inset:0;background:#f19bb3;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.efront{inset:0;background:#f8c9d6;border-radius:8px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{top:0;left:0;width:100%;height:58%;background:#ec86a2;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:4;transition:transform .6s ease,opacity .3s .4s}
+.seal{left:50%;top:calc(58% - 20px);transform:translateX(-50%);font-size:34px;color:#c92a52;z-index:5;transition:opacity .3s}
+.lock{right:-12px;top:-14px;font-size:30px;z-index:6;display:none}
+.env.locked{filter:saturate(.65)}.env.locked .lock{display:block}
+.env.open{cursor:default}.env.open .flap{transform:rotateX(180deg);opacity:0}.env.open .seal{opacity:0}
+.env.ready:not(.open){animation:beat 1.6s ease-in-out infinite}
+.cd{font-size:22px;color:var(--pink);min-height:30px;font-variant-numeric:tabular-nums}
+.hn{display:none;opacity:0;filter:blur(10px);pointer-events:none;transition:opacity 4.2s ease,filter 4.2s ease;position:relative;width:150px;height:135px;margin:6px auto 4px;padding:0;background:none;border:0;cursor:pointer;animation:beat 1.4s ease-in-out infinite}
+.hn svg{width:100%;height:100%;fill:var(--pink);filter:drop-shadow(0 6px 10px rgba(232,69,107,.35))}
+.hn span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:14px;color:#fff;font-size:16px}
+.bird{position:fixed;font-size:44px;pointer-events:none;z-index:90}
+.th{position:fixed;color:var(--pink);pointer-events:none;z-index:89}
+#paper{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+#paper.on{display:flex}
+.sheet{background:#fffaf1;color:#4a1d2b;max-width:440px;width:100%;max-height:85vh;overflow:auto;border-radius:10px;padding:28px 24px;text-align:left;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:19px;line-height:1.7;box-shadow:0 14px 50px rgba(0,0,0,.4);animation:unfold .5s ease}
+@keyframes unfold{from{transform:scale(.3) rotate(-5deg);opacity:0}to{transform:none;opacity:1}}
+#noteTxt{white-space:pre-wrap;margin-bottom:10px}
+#ed{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:20px}
+#ed.on{display:flex}
+#ed .box{background:var(--card);color:var(--ink);border-radius:16px;padding:20px;max-width:460px;width:100%;max-height:90vh;overflow:auto;text-align:left}
+#edTxt{min-height:200px}
+#edSt{font-size:13px;color:var(--soft);margin:10px 0 0}
+.hn.show{opacity:1;filter:none}.hn.live{pointer-events:auto}
+#paper{flex-direction:column;gap:14px}
+.hs{position:relative;width:min(96vw,500px,68vh);aspect-ratio:1/1.15;animation:unfold .7s ease}
+.hs svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff3f6;stroke:#e8456b;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))}
+.hs path{vector-effect:non-scaling-stroke;stroke-width:3px}
+.ht{position:absolute;left:20%;right:20%;top:30%;height:38%;display:flex;flex-direction:column;overflow:auto;text-align:center;color:#4a1d2b;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;line-height:1.4}
+.ht>div{margin:auto 0}
+.env{transition:margin-top .6s ease}.env.open{margin-top:176px}
+.rise{position:absolute;left:50%;top:10%;width:150px;margin-left:-75px;z-index:2;transform:translateY(30px) scale(.45);opacity:0;pointer-events:none;transition:transform 4.2s cubic-bezier(.2,.7,.2,1),opacity 1.6s ease}
+.rise.go{transform:translateY(-150px) scale(1);opacity:1}
+.rise .hn{display:block;opacity:1;filter:none;transition:none;margin:0;pointer-events:none}
+.rise .hn.live{pointer-events:auto}
+.hs{animation:slowin 2.4s ease both}
+.ht{animation:txtin 2.6s ease 1.4s both}
+#paper.on{animation:bgin 1.2s ease both}
+@keyframes slowin{from{opacity:0;transform:scale(.5);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes txtin{from{opacity:0}to{opacity:1}}
+@keyframes bgin{from{opacity:0}to{opacity:1}}
+.hs{width:min(98vw,720px,calc((100vh - 120px)/1.5));width:min(98vw,720px,calc((100dvh - 120px)/1.5));aspect-ratio:1/1.5}
+.ht{left:0;right:0;top:24%;height:62%;display:block;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
+.ht>div{margin:0}
+.fl,.fr{display:block;width:50%;height:100%}
+.fl{float:left;shape-outside:polygon(0 0,29% 0,23.6% 9.7%,24.2% 27.4%,29% 39.2%,38% 52.4%,50.4% 66.1%,66.8% 80.6%,78.8% 90.3%,91.6% 100%,0 100%)}
+.fr{float:right;shape-outside:polygon(100% 0,71% 0,76.4% 9.7%,75.8% 27.4%,71% 39.2%,62% 52.4%,49.6% 66.1%,33.2% 80.6%,21.2% 90.3%,8.4% 100%,100% 100%)}
+.pg{animation:txtin .6s ease}
+.prow{display:flex;align-items:center;justify-content:center}
+#pInd{color:#fff;font-size:13px;min-height:16px}
+#paper .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+#paper{overflow:hidden}
 #editBtn{display:none}
 </style>
 <style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
@@ -73,6 +131,20 @@ box-shadow:inset 0 0 14px rgba(255,255,255,.5),0 4px 14px rgba(232,69,107,.35);a
     <button class="btn ghost" id="no">No</button>
     <div id="nomsg"></div>
   </div>
+  <div class="screen" id="hub">
+    <div class="big">♥</div>
+    <h1>I made you two things</h1>
+    <button class="btn tile" id="toMsg">💌 Read my message</button>
+    <button class="btn ghost tile" id="toEnv">✉️ A special envelope<small id="hubCd"></small></button>
+  </div>
+  <div class="screen" id="env">
+    <h1>24/12/2026</h1>
+    <div class="env locked" id="envl"><div class="eback"></div><div class="rise" id="hrise"><button class="hn" id="hn" aria-label="Open the note"><svg viewBox="0 0 100 90"><path d="M50 86C10 56 0 30 15 15 28 3 45 10 50 24 55 10 72 3 85 15 100 30 90 56 50 86Z"/></svg><span>Tap me</span></button></div><div class="flap"></div><div class="efront"></div><div class="seal">♥</div><div class="lock">🔒</div></div>
+    <p class="sub" id="envSub"></p>
+    <div class="cd" id="cd"></div>
+        <button class="btn" id="editNote" style="display:none">✏️ Edit note</button>
+    <button class="btn ghost" id="envBack">← Back</button>
+  </div>
   <div class="screen" id="main">
     <div id="view" style="">
       <div class="big">♥</div>
@@ -86,6 +158,7 @@ box-shadow:inset 0 0 14px rgba(255,255,255,.5),0 4px 14px rgba(232,69,107,.35);a
       <p id="msg"></p>
       <div id="from"></div>
       <button class="btn" id="next">Next page →</button>
+      <button class="btn ghost" id="toHub">← Menu</button>
       <button class="btn ghost" id="editBtn" style="">Edit message</button>
     </div>
     <div id="edit" style="display: none;">
@@ -103,6 +176,12 @@ box-shadow:inset 0 0 14px rgba(255,255,255,.5),0 4px 14px rgba(232,69,107,.35);a
   <div id="field" style="position:absolute;inset:0"></div>
   <button class="btn ghost" id="back">← Back</button>
 </div>
+<div id="ed"><div class="box"><label>Your note to her (owner only)</label><textarea id="edTxt"></textarea>
+<button class="btn" id="edSave">Save &amp; preview</button><button class="btn" id="edDl">Download updated file</button><button class="btn ghost" id="edX">Close</button><p id="edSt"></p></div></div>
+<div id="paper"><div class="hs" id="hs"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 94C14 66 2 44 6 28 10 12 30 6 42 16 46 19 49 23 50 27 51 23 54 19 58 16 70 6 90 12 94 28 98 44 86 66 50 94Z"/></svg><div class="ht"><i class="fl"></i><i class="fr"></i><div id="noteTxt"></div></div></div><div id="pInd"></div><div class="prow"><button class="btn ghost" id="pPrev">‹ Back</button><button class="btn" id="pNext">Next ♥</button><button class="btn ghost" id="pClose">Close</button></div></div>
+<script id="note" type="text/plain">
+Hi my love, there's more stuff i would like to add as this message is like something i really want to express and not keep it small. I feel like by the time it hits 24th December 2026 I'll truly know how i feel towards you as I'm not trying to rush it. There were times I wanted to say it earlier but I knew it was too soon and if my feeling of love was actually love. I know for a fact it is definitely love. Everything I feel towards you is so strong. I feel like it's only perfect for me to say it then. I didn't want to rush anything because I want to keep a pace where I can learn more about you and yearn for you more. When i wrote the letter for the 24/12/2026 in person i was writing in future tense because I knew my future self would be feeling that and none of it was false. Every time I meet you the more I connect with you and I love it. I can't wait for what the future has for us. I love you.
+</script>
 <script id="state" type="application/json">{"title":"Hello my pretty girl","message":"I know today may be not your day which is why your reading this. You may be feeling frustrated, sad, confused, annoyed. But remember I'm always here for you even on the days you are feeling sad. \n\nI wanted to make you this as a way for reassurance and that you know that your strong and you got this. Whatever is making you upset: Exams, Me, Family, Work, Vicky (i don't rate her as well) or anything else. You truly mean a lot to me and I'm happy that i found you. The way we met will always be my favourite memory. The fact that we both went to the same concert, like everything right now wouldn't exist but because of that day it does now. I'm truly grateful for you and i want you to read this on the days you don't feel yourself. \n\nPlease don't stress or give up my love. The last thing i want to see from you is cry especially if it's not happy tears and your crying because your upset. \n\nWhatever the reason why your reading this today. I just want you to remember that you will always be with me and that I'll make you the happiest girl in the world.  \n","from":"Your favourite person, Kevin"}</script>
 <script>
 const S=JSON.parse(document.getElementById('state').textContent);
@@ -116,7 +195,7 @@ s.style.left=Math.random()*100+'%';s.style.fontSize=(14+Math.random()*26)+'px';
 s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';fl.appendChild(s)}
 function tryCode(){
   const d=$('code').value.replace(/\D/g,'');
-  if(d==='091026'||d==='91026'){$('err').textContent='';show('ask')}
+  if(d===OWNER_CODE){OWNER=true;$('err').textContent='';tick();show('hub')}else if(d==='091026'||d==='91026'){$('err').textContent='';show('hub')}
   else{$('err').textContent='Hmm, not quite. Think of our special date ♥';
     const c=$('code');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}
 }
@@ -144,6 +223,106 @@ function spawn(){
 }
 $('next').onclick=()=>{$('bub').classList.add('on');for(let i=0;i<6;i++)setTimeout(spawn,i*250);clearInterval(tm);tm=setInterval(spawn,650)};
 $('back').onclick=()=>{$('bub').classList.remove('on');clearInterval(tm);$('field').innerHTML=''};
+
+const UNLOCK=new Date(2026,11,24,0,0,0);
+const OWNER_CODE='735193'; // secret owner code: type it on the first screen to unlock early + edit the note
+let OWNER=false;
+let NOTE=document.getElementById('note').textContent.trim();
+let opened=false,noteShown=false,hold=0;
+const left=()=>OWNER?0:UNLOCK-new Date();
+function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/86400)+'d '+Math.floor(s%86400/3600)+'h '+Math.floor(s%3600/60)+'m '+(s%60)+'s'}
+function tick(){
+  $('editNote').style.display=OWNER?'inline-block':'none';
+  const l=left(),un=l<=0,e=$('envl');
+  e.classList.toggle('locked',!un);e.classList.toggle('ready',un);
+  $('cd').textContent=un?'':fmt(l);
+  $('hubCd').textContent=un?'It’s time. Tap to open ♥':'Opens in '+fmt(l);
+  if(Date.now()>hold)$('envSub').textContent=!un?'Opens on 24 December 2026':!opened?'Tap the envelope ♥':noteShown?'Tap the heart to read my note ♥':'';
+}
+tick();setInterval(tick,1000);
+$('toMsg').onclick=()=>show('ask');
+$('toEnv').onclick=()=>show('env');
+$('envBack').onclick=()=>show('hub');
+$('toHub').onclick=()=>show('hub');
+$('envl').onclick=()=>{
+  if(opened)return;
+  if(left()>0){const e=$('envl');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');
+    $('envSub').textContent='Not yet… patience, my love ♥';hold=Date.now()+2500;return}
+  opened=true;$('envl').classList.add('open');tick();setTimeout(flyBird,700);
+};
+function trail(x,y){
+  const h=document.createElement('span');h.className='th';h.textContent='♥';
+  h.style.left=(x+Math.random()*30-15)+'px';h.style.top=y+'px';h.style.fontSize=(12+Math.random()*16)+'px';
+  document.body.appendChild(h);
+  h.animate([{opacity:1,transform:'translate(-50%,0)'},{opacity:0,transform:'translate(-50%,60px) scale(.6)'}],{duration:1300,fill:'forwards'}).onfinish=()=>h.remove();
+}
+function flyBird(){
+  const r=$('envl').getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  const b=document.createElement('div');b.className='bird';b.textContent='🐦';
+  b.style.left=(r.left+r.width/2)+'px';b.style.top=(r.top+r.height*0.3)+'px';document.body.appendChild(b);
+  $('hrise').classList.add('go');
+  const T='translate(-50%,-50%) ';
+  const a=b.animate([
+    {transform:T+'scale(.3)',opacity:0},
+    {transform:T+'translate(0,-70px) scale(1.2) rotate(-8deg)',opacity:1,offset:.15},
+    {transform:T+`translate(${-W*.25}px,${-H*.2}px) scale(1.5) rotate(8deg)`,offset:.45},
+    {transform:T+`translate(${W*.2}px,${-H*.4}px) scale(1.5) rotate(-8deg)`,offset:.7},
+    {transform:T+`translate(${-W*.9}px,${-H}px) scale(1.2)`}
+  ],{duration:4200,easing:'ease-in-out',fill:'forwards'});
+  const iv=setInterval(()=>{const q=b.getBoundingClientRect();trail(q.left+q.width/2,q.top+q.height/2)},130);
+  a.onfinish=()=>{clearInterval(iv);b.remove();noteShown=true;$('hn').classList.add('live');tick()};
+}
+$('hn').onclick=()=>{$('paper').classList.add('on');paginate()};
+let pages=[],pi=0;
+function paginate(){
+  const t=document.querySelector('.ht'),n=$('noteTxt'),text=NOTE;
+  const ws=[...text.matchAll(/\S+/g)].map(m=>[m.index,m.index+m[0].length]);
+  if(!ws.length){pages=[text];pi=0;showPage();return}
+  const fits=s=>{n.textContent=s;return t.scrollHeight<=t.clientHeight+1};
+  function split(f){
+    n.style.fontSize=f+'px';const out=[];let i=0;
+    while(i<ws.length&&out.length<14){
+      let lo=i,hi=ws.length-1;
+      while(lo<hi){const mid=(lo+hi+1)>>1;if(fits(text.slice(ws[i][0],ws[mid][1])))lo=mid;else hi=mid-1}
+      out.push(text.slice(ws[i][0],ws[lo][1]));i=lo+1;
+    }
+    return out;
+  }
+  const sizes=[];for(let f=18;f>=13;f--)sizes.push([f,split(f)]);
+  let best=null;
+  for(let m=1;m<=14&&!best;m++){for(const s of sizes){if(s[1].length<=m){best=s;break}}}
+  if(!best)best=sizes[sizes.length-1];
+  n.style.fontSize=best[0]+'px';pages=best[1];pi=0;showPage();
+}
+function showPage(){
+  const n=$('noteTxt');n.textContent=pages[pi];
+  n.classList.remove('pg');void n.offsetWidth;n.classList.add('pg');
+  $('pPrev').style.visibility=pi>0?'visible':'hidden';
+  $('pNext').style.visibility=pi<pages.length-1?'visible':'hidden';
+  $('pInd').textContent=pages.length>1?(pi+1)+' / '+pages.length:'';
+}
+$('pNext').onclick=()=>{if(pi<pages.length-1){pi++;showPage()}};
+$('pPrev').onclick=()=>{if(pi>0){pi--;showPage()}};
+$('hs').onclick=()=>$('pNext').onclick();
+$('pClose').onclick=()=>$('paper').classList.remove('on');
+$('editNote').onclick=()=>{$('edTxt').value=NOTE;$('edSt').textContent='';$('ed').classList.add('on')};
+$('edX').onclick=()=>$('ed').classList.remove('on');
+$('edSave').onclick=()=>{NOTE=$('edTxt').value.trim();$('edSt').textContent='Saved for now. Open the envelope to preview it. Download the file to keep it ♥'};
+$('edDl').onclick=async()=>{
+  NOTE=$('edTxt').value.trim();
+  try{
+    const src=await (await fetch(location.href.split('#')[0],{cache:'no-store'})).text();
+    const safe=NOTE.replace(/<\/script/gi,'< /script');
+    const out=src.replace(/(<script id="note" type="text\/plain">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+'\n'+safe+'\n'+b);
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));
+    a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+    $('edSt').textContent='Downloaded index.html. Upload it to GitHub to make it live ♥';
+  }catch(e){
+    try{await navigator.clipboard.writeText(NOTE)}catch(_){}
+    $('edSt').textContent='Couldn’t build the file here, so your note text was copied. Paste it into the note section of index.html.';
+  }
+};
+$('paper').onclick=e=>{if(e.target.id==='paper')$('paper').classList.remove('on')};
 (async()=>{
   let art=null,user=null;
   try{art=await claude.use('artifact');user=await claude.use('user')}catch(e){}
