@@ -99,16 +99,17 @@ box-shadow:inset 0 0 14px rgba(255,255,255,.5),0 4px 14px rgba(232,69,107,.35);a
 @keyframes txtin{from{opacity:0}to{opacity:1}}
 @keyframes bgin{from{opacity:0}to{opacity:1}}
 .hs{width:min(98vw,720px,calc((100vh - 120px)/1.5));width:min(98vw,720px,calc((100dvh - 120px)/1.5));aspect-ratio:1/1.5}
-.ht{left:0;right:0;top:24%;height:62%;display:block;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
+.ht{left:0;right:0;top:30%;height:52%;display:block;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
 .ht>div{margin:0}
 .fl,.fr{display:block;width:50%;height:100%}
-.fl{float:left;shape-outside:polygon(0 0,29% 0,23.6% 9.7%,24.2% 27.4%,29% 39.2%,38% 52.4%,50.4% 66.1%,66.8% 80.6%,78.8% 90.3%,91.6% 100%,0 100%)}
-.fr{float:right;shape-outside:polygon(100% 0,71% 0,76.4% 9.7%,75.8% 27.4%,71% 39.2%,62% 52.4%,49.6% 66.1%,33.2% 80.6%,21.2% 90.3%,8.4% 100%,100% 100%)}
+.fl{float:left;shape-outside:polygon(0 0,27.6% 0,28.2% 21.2%,33% 35.2%,42% 51%,54.4% 67.3%,70.8% 84.6%,82.8% 96.2%,87% 100%,0 100%)}
+.fr{float:right;shape-outside:polygon(100% 0,72.4% 0,71.8% 21.2%,67% 35.2%,58% 51%,45.6% 67.3%,29.2% 84.6%,17.2% 96.2%,13% 100%,100% 100%)}
 .pg{animation:txtin .6s ease}
 .prow{display:flex;align-items:center;justify-content:center}
 #pInd{color:#fff;font-size:13px;min-height:16px}
 #paper .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
 #paper{overflow:hidden}
+.ht{font-family:Georgia,"Times New Roman",serif}
 #editBtn{display:none}
 </style>
 <style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style><style>artifact-sync,artifact-local{display:contents}</style></head>
@@ -278,7 +279,18 @@ function paginate(){
   const t=document.querySelector('.ht'),n=$('noteTxt'),text=NOTE;
   const ws=[...text.matchAll(/\S+/g)].map(m=>[m.index,m.index+m[0].length]);
   if(!ws.length){pages=[text];pi=0;showPage();return}
-  const fits=s=>{n.textContent=s;return t.scrollHeight<=t.clientHeight+1};
+  const svg=document.querySelector('.hs svg'),hp=svg.querySelector('path');
+  function inHeart(){
+    if(!hp.isPointInFill)return true;
+    const sr=svg.getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(n);
+    for(const q of rg.getClientRects()){
+      for(const [x,y] of [[q.left-3,q.top-2],[q.right+3,q.top-2],[q.left-3,q.bottom+2],[q.right+3,q.bottom+2]]){
+        if(!hp.isPointInFill(new DOMPoint((x-sr.left)/sr.width*100,(y-sr.top)/sr.height*100)))return false;
+      }
+    }
+    return true;
+  }
+  const fits=s=>{n.textContent=s;return t.scrollHeight<=t.clientHeight+1&&inHeart()};
   function split(f){
     n.style.fontSize=f+'px';const out=[];let i=0;
     while(i<ws.length&&out.length<14){
@@ -288,7 +300,7 @@ function paginate(){
     }
     return out;
   }
-  const sizes=[];for(let f=18;f>=13;f--)sizes.push([f,split(f)]);
+  const sizes=[];for(let f=18;f>=14;f--)sizes.push([f,split(f)]);
   let best=null;
   for(let m=1;m<=14&&!best;m++){for(const s of sizes){if(s[1].length<=m){best=s;break}}}
   if(!best)best=sizes[sizes.length-1];
@@ -304,6 +316,7 @@ function showPage(){
 $('pNext').onclick=()=>{if(pi<pages.length-1){pi++;showPage()}};
 $('pPrev').onclick=()=>{if(pi>0){pi--;showPage()}};
 $('hs').onclick=()=>$('pNext').onclick();
+addEventListener('resize',()=>{if($('paper').classList.contains('on'))paginate()});
 $('pClose').onclick=()=>$('paper').classList.remove('on');
 $('editNote').onclick=()=>{$('edTxt').value=NOTE;$('edSt').textContent='';$('ed').classList.add('on')};
 $('edX').onclick=()=>$('ed').classList.remove('on');
